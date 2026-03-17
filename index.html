@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Analiha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Satisfy&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #d8c8f0;
+      --page-color: #fdf1f5;
+      --spotify-bg: #1c1c22;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* BIENVENIDA */
+    #welcome {
+      position: fixed; inset: 0; background: var(--bg-color);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; z-index: 999; gap: 20px;
+      transition: opacity 0.8s ease;
+    }
+    #welcome.hide { opacity: 0; pointer-events: none; }
+    #welcome .envelope {
+      font-size: 5rem;
+      animation: float 2s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 12px rgba(180,80,140,0.3));
+    }
+    @keyframes float { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+    #welcome p { font-family: 'Ms Madi', cursive; font-size: 1.8rem; color: #5a2a4a; }
+    #open-btn {
+      background: linear-gradient(135deg, #e87ab0, #c060a0);
+      color: white; border: none; padding: 14px 40px; border-radius: 50px;
+      font-family: 'Lato', sans-serif; font-size: 1rem; letter-spacing: 2px;
+      cursor: pointer; box-shadow: 0 6px 20px rgba(200,80,160,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #open-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,80,160,0.55); }
+    #welcome small { font-size: 0.75rem; color: #999; letter-spacing: 1px; }
+
+    /* CARD */
+    .card {
+      background: var(--page-color);
+      border-radius: 20px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      padding: 28px 20px;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card-header { text-align: center; }
+    .cake { font-size: 4rem; margin-bottom: 8px; }
+    .card-header h1 {
+      font-family: 'Satisfy', cursive;
+      font-size: 2.2rem; color: #2a0a1a; line-height: 1.2;
+    }
+    .heart-emoji {
+      font-size: 2rem; display: inline-block;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+    .main-photo {
+      background: #fff; padding: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      transform: rotate(1deg);
+      display: block;
+      width: 60%;
+      margin: 0 auto;
+    }
+    .main-photo img { width: 100%; height: auto; display: block; object-fit: contain; }
+
+    .photos-row { display: flex; gap: 12px; justify-content: center; }
+    .polaroid {
+      background: #fff; padding: 8px 8px 28px 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      flex: 1; max-width: 160px; text-align: center;
+    }
+    .pol-1 { transform: rotate(-3deg); }
+    .pol-2 { transform: rotate(2deg); }
+    .pol-img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .pol-caption { font-family: 'Ms Madi', cursive; font-size: 0.95rem; margin-top: 6px; color: #555; }
+
+    .romantic-note {
+      font-family: 'Ms Madi', cursive;
+      font-size: 1.35rem; line-height: 1.5;
+      text-align: center; color: #2a0a1a; padding: 4px 0;
+    }
+
+    /* SPOTIFY */
+    .spotify {
+      background: var(--spotify-bg); color: white;
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .sp-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .sp-art {
+      width: 48px; height: 48px; background: #333; border-radius: 6px;
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .sp-art img { width: 100%; height: 100%; object-fit: cover; }
+    .sp-info { flex: 1; }
+    .sp-name { font-size: 0.95rem; font-weight: bold; }
+    .sp-sub  { font-size: 0.72rem; color: #b3b3b3; }
+    .sp-live { font-size: 0.65rem; color: #1DB954; margin-top: 2px; }
+    .sp-logo { color: #1DB954; font-size: 1.1rem; }
+    .sp-progress { height: 3px; background: #444; border-radius: 2px; margin: 8px 0 6px; overflow: hidden; cursor: pointer; }
+    .sp-bar { height: 100%; background: #1DB954; border-radius: 2px; width: 0%; transition: width 0.5s linear; }
+    .sp-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #333; padding-top: 10px;
+    }
+    .sp-play {
+      width: 38px; height: 38px; background: white; color: black; border: none;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; transition: transform 0.15s;
+    }
+    .sp-play:hover { transform: scale(1.1); }
+    .sp-btns { display: flex; gap: 14px; align-items: center; }
+    .sp-wave { display: flex; align-items: center; gap: 2px; height: 16px; }
+    .sp-wave span {
+      display: block; width: 3px; border-radius: 2px; background: #1DB954;
+      animation: wv var(--s) ease-in-out infinite alternate;
+    }
+    @keyframes wv { from { height: 4px; } to { height: var(--h); } }
+    .sp-wave.paused span { animation-play-state: paused; height: 4px; }
+    .sp-time { color: #aaa; font-size: 0.7rem; }
+  </style>
+</head>
+<body>
+
+<div id="welcome">
+  <div class="envelope">💌</div>
+  <p>Tienes un mensaje especial</p>
+  <button id="open-btn" onclick="abrirTarjeta()">✨ &nbsp;ABRIR &nbsp;✨</button>
+  <small>— toca para abrir —</small>
+</div>
+
+<div class="card">
+
+  <div class="card-header">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday<br>Analiha</h1>
+    <span class="heart-emoji">💖</span>
+  </div>
+
+  <div class="main-photo">
+    <img src="yyyyy.jpeg" alt="Analiha">
+  </div>
+
+  <div class="photos-row">
+    <div class="polaroid pol-1">
+      <img src="WhatsApp Image 2026-03-16 at 5.26.3.jpeg" class="pol-img">
+      <p class="pol-caption">i will always love you darling</p>
+    </div>
+    <div class="polaroid pol-2">
+      <img src="WhatsApp Image 2026-03-16 at 5.26.29 PM.jpeg" class="pol-img">
+      <p class="pol-caption">you will always be the greatest gift</p>
+    </div>
+  </div>
+
+  <div class="romantic-note">
+    Analiha, I just want<br>
+    you to know how much<br>
+    you mean to me. In the<br>
+    way you smile, the way<br>
+    you care, you make my<br>
+    world feel warmer.<br>
+    I'm grateful every day<br>
+    that I get to call<br>
+    you mine 💕
+  </div>
+
+  <div class="spotify">
+    <div class="sp-top">
+      <div class="sp-art">
+        <img src="https://i.scdn.co/image/ab67616d0000b27358323f3d7beb49cb77b2cfcf"
+             onerror="this.parentElement.innerHTML='💿'">
+      </div>
+      <div class="sp-info">
+        <p class="sp-name">I Wanna Be Yours</p>
+        <p class="sp-sub">Arctic Monkeys</p>
+        <p class="sp-live">● Escuchando ahora</p>
+      </div>
+      <span class="sp-logo">●</span>
+    </div>
+    <div class="sp-progress" onclick="seekAudio(event)">
+      <div class="sp-bar" id="sp-bar"></div>
+    </div>
+    <div class="sp-controls">
+      <div class="sp-wave paused" id="sp-wave">
+        <span style="--h:14px;--s:.5s;animation-delay:.00s"></span>
+        <span style="--h:10px;--s:.4s;animation-delay:.10s"></span>
+        <span style="--h:16px;--s:.6s;animation-delay:.05s"></span>
+        <span style="--h: 8px;--s:.5s;animation-delay:.15s"></span>
+        <span style="--h:14px;--s:.7s;animation-delay:.08s"></span>
+      </div>
+      <div class="sp-btns">
+        <span style="cursor:pointer;font-size:1rem;" onclick="restartAudio()">⏮</span>
+        <button class="sp-play" id="sp-btn" onclick="togglePlay()">▶</button>
+        <span style="cursor:pointer;font-size:1rem;">⏭</span>
+      </div>
+      <span class="sp-time" id="sp-time">0:00 / 3:31</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Audio directo del archivo -->
+<audio id="audio" src="musica.mp3" preload="auto"></audio>
+
+<script>
+  var audio = document.getElementById('audio');
+  var playing = false;
+
+  function abrirTarjeta() {
+    document.getElementById('welcome').classList.add('hide');
+    setTimeout(function() {
+      audio.play().then(function() {
+        setUI(true);
+      }).catch(function() {
+        // Si falla en algún navegador, el usuario puede pulsar play manual
+        setUI(false);
+      });
+    }, 800);
+  }
+
+  function togglePlay() {
+    if (playing) {
+      audio.pause();
+      setUI(false);
+    } else {
+      audio.play();
+      setUI(true);
+    }
+  }
+
+  function restartAudio() {
+    audio.currentTime = 0;
+    if (!playing) { audio.play(); setUI(true); }
+  }
+
+  function seekAudio(e) {
+    var rect = e.currentTarget.getBoundingClientRect();
+    var pct = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = pct * audio.duration;
+  }
+
+  function setUI(on) {
+    playing = on;
+    document.getElementById('sp-btn').innerHTML = on ? '⏸' : '▶';
+    document.getElementById('sp-wave').classList.toggle('paused', !on);
+  }
+
+  // Actualizar barra de progreso y tiempo
+  audio.addEventListener('timeupdate', function() {
+    if (!audio.duration) return;
+    var pct = (audio.currentTime / audio.duration) * 100;
+    document.getElementById('sp-bar').style.width = pct + '%';
+
+    var cur = formatTime(audio.currentTime);
+    var dur = formatTime(audio.duration);
+    document.getElementById('sp-time').textContent = cur + ' / ' + dur;
+  });
+
+  audio.addEventListener('ended', function() {
+    setUI(false);
+    document.getElementById('sp-bar').style.width = '0%';
+    document.getElementById('sp-time').textContent = '0:00 / 3:31';
+  });
+
+  function formatTime(s) {
+    var m = Math.floor(s / 60);
+    var sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+</script>
+
+</body>
+</html>
